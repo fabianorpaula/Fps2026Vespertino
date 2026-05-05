@@ -3,23 +3,24 @@ using UnityEngine;
 public class Visao : MonoBehaviour
 {
     
-    public float distancia_visao = 100f;
+    public float distancia_visao = 10f;
     
     void Update()
     {
         
         
         RaycastHit saida;
-        Vector3 olharprafrente = transform.TransformDirection(Vector3.forward)*distancia_visao;
+        Vector3 olharprafrente = transform.TransformDirection(Vector3.forward);
+        Vector3 destino_visao = transform.position + olharprafrente*distancia_visao;
 
         if (Physics.Raycast(transform.position, olharprafrente, out saida, distancia_visao))
         {
-            Debug.DrawLine(transform.position, olharprafrente, Color.magenta);
+            Debug.DrawLine(transform.position, saida.transform.position, Color.magenta);
             
         }
         else
         {
-            Debug.DrawLine(transform.position, olharprafrente, Color.green);
+            Debug.DrawLine(transform.position, destino_visao, Color.green);
         }
 
     }
