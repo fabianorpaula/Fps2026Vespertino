@@ -7,15 +7,32 @@ public class Robo : MonoBehaviour
 {
     private NavMeshAgent Agente;
     public List<GameObject> ListaDeCaminhos;
+    public GameObject DestinoInimigo;
     public int apontador;
+    public  enum Estados { Ronda, Perseguir };
+    public Estados MeuEstado;
+
 
      void Start()
     {
+        MeuEstado = Estados.Ronda;
         EscolherDestino();
         Agente = GetComponent<NavMeshAgent>();
     }
 
      void Update()
+    {
+        if(MeuEstado == Estados.Ronda)
+        {
+            FazerRonda();
+        }
+        if(MeuEstado == Estados.Perseguir)
+        {
+            PerseguirInimigo();
+        }
+    }
+
+    void FazerRonda()
     {
         //Da um destino para o agente
         Agente.SetDestination(
@@ -27,6 +44,13 @@ public class Robo : MonoBehaviour
         {
             EscolherDestino();
         }
+
+    }
+
+    public void PerseguirInimigo()
+    {
+        MeuEstado = Estados.Perseguir;
+        Agente.SetDestination(DestinoInimigo.transform.position);
     }
 
     void EscolherDestino()
