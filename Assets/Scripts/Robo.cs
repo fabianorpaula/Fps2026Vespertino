@@ -53,6 +53,11 @@ public class Robo : MonoBehaviour
     {
         MeuEstado = Estados.Perseguir;
         Agente.SetDestination(DestinoInimigo.transform.position);
+        if(DestinoInimigo == null)
+        {
+            MeuEstado = Estados.Ronda;
+            EscolherDestino();
+        }
     }
 
     void EscolherDestino()
