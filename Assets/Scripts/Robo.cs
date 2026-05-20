@@ -12,6 +12,8 @@ public class Robo : MonoBehaviour
     public  enum Estados { Ronda, Perseguir };
     public Estados MeuEstado;
 
+    public int vida = 10;
+
 
      void Start()
     {
@@ -57,4 +59,15 @@ public class Robo : MonoBehaviour
     {
         apontador = Random.Range(0, ListaDeCaminhos.Count);
     }
+
+
+    public void RecebiDano()
+    {
+        vida--;
+        if(vida <= 0)
+        {
+            Destroy(this.gameObject);
+        }
+    }
+
 }
