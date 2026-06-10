@@ -30,19 +30,27 @@ public class Robo : MonoBehaviour
         }
         if(MeuEstado == Estados.Perseguir)
         {
+            if (DestinoInimigo == null)
+            {
+                
+                MeuEstado = Estados.Ronda;
+                EscolherDestino();
+               
+            }
             PerseguirInimigo();
         }
     }
 
     void FazerRonda()
     {
+        Agente.speed = 20;
         //Da um destino para o agente
         Agente.SetDestination(
             ListaDeCaminhos[apontador].transform.position);
         //Calcula Distancia Entre Dois Pontos
         float distancia = Vector3.Distance(transform.position,
             ListaDeCaminhos[apontador].transform.position);
-        if (distancia < 4)
+        if (distancia < 6)
         {
             EscolherDestino();
         }
@@ -51,12 +59,13 @@ public class Robo : MonoBehaviour
 
     public void PerseguirInimigo()
     {
-        MeuEstado = Estados.Perseguir;
-        Agente.SetDestination(DestinoInimigo.transform.position);
-        if(DestinoInimigo == null)
+
+        if (DestinoInimigo != null)
         {
-            MeuEstado = Estados.Ronda;
-            EscolherDestino();
+            Agente.speed = 30;
+            MeuEstado = Estados.Perseguir;
+            Agente.SetDestination(DestinoInimigo.transform.position);
+            transform.LookAt(DestinoInimigo.transform.position);
         }
     }
 

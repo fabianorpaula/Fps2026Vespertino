@@ -16,7 +16,11 @@ public class Ataque : MonoBehaviour
         if (Physics.Raycast(transform.position, olharprafrente, out saida, distancia_tiro))
         {
             Debug.DrawLine(transform.position, saida.transform.position, Color.magenta);
-            saida.collider.gameObject.GetComponent<Robo>().RecebiDano();
+            if(saida.collider.gameObject.tag == "Robo")
+            {
+                saida.collider.gameObject.GetComponent<Robo>().RecebiDano();
+            }
+            
         }
         else
         {

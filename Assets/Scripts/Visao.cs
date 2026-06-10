@@ -17,8 +17,11 @@ public class Visao : MonoBehaviour
         if (Physics.Raycast(transform.position, olharprafrente, out saida, distancia_visao))
         {
             Debug.DrawLine(transform.position, saida.transform.position, Color.magenta);
-            meuRobo.DestinoInimigo = saida.collider.gameObject;
-            meuRobo.PerseguirInimigo();
+            if (saida.collider.gameObject.tag == "Robo")
+            {
+                meuRobo.DestinoInimigo = saida.collider.gameObject;
+                meuRobo.PerseguirInimigo();
+            }
         }
         else
         {
